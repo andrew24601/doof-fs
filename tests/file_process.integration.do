@@ -8,13 +8,13 @@ function main(args: string[]): int {
   // Resolve the checkout independently of the integration runner cwd.
   let root = env("DOOF_STDLIB_ROOT") ?? "."
   let depth = 0
-  while !exists(root + "/fs/tests/fixtures/lock-worker.do") && depth < 8 {
+  while !exists("${root}/fs/tests/fixtures/lock-worker.do") && depth < 8 {
     root += "/.."
     depth += 1
   }
-  assert(exists(root + "/fs/tests/fixtures/lock-worker.do"), "must locate lock fixture")
-  path := root + "/fs/build/process-lock.bin"
-  ready := root + "/fs/build/process-lock.ready"
+  assert(exists("${root}/fs/tests/fixtures/lock-worker.do"), "must locate lock fixture")
+  path := "${root}/fs/build/process-lock.bin"
+  ready := "${root}/fs/build/process-lock.ready"
   if exists(ready) { remove(ready)! }
   writeBlob(path, [])!
   shared := File { path, lock: .Shared }!

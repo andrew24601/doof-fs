@@ -3,7 +3,7 @@ import { blobStreamToLineStream } from "std/stream"
 import { platform, run } from "std/os"
 
 function artifactPath(name: string): string {
-  return "build/tests/" + name
+  return "build/tests/${name}"
 }
 
 function assertBlobContents(path: string, expected: readonly byte[]): none {
@@ -116,11 +116,11 @@ export function testAll() {
 
     mkdir(exchangeFirstDirectory)!
     mkdir(exchangeSecondDirectory)!
-    writeText(exchangeFirstDirectory + "/value", "directory-first")!
-    writeText(exchangeSecondDirectory + "/value", "directory-second")!
+    writeText("${exchangeFirstDirectory}/value", "directory-first")!
+    writeText("${exchangeSecondDirectory}/value", "directory-second")!
     exchange(exchangeFirstDirectory, exchangeSecondDirectory)!
-    assert(readText(exchangeFirstDirectory + "/value")! == "directory-second", "expected non-empty directories to exchange")
-    assert(readText(exchangeSecondDirectory + "/value")! == "directory-first", "expected exchanged directory contents")
+    assert(readText("${exchangeFirstDirectory}/value")! == "directory-second", "expected non-empty directories to exchange")
+    assert(readText("${exchangeSecondDirectory}/value")! == "directory-first", "expected exchanged directory contents")
 
     missingExchange := exchange(artifactPath(".missing"), exchangeFirstPath)
     case missingExchange {
@@ -163,8 +163,8 @@ export function testAll() {
   remove(exchangeFirstPath)!
   remove(exchangeSecondPath)!
   if platform() == "darwin" || platform() == "linux" {
-    remove(exchangeFirstDirectory + "/value")!
-    remove(exchangeSecondDirectory + "/value")!
+    remove("${exchangeFirstDirectory}/value")!
+    remove("${exchangeSecondDirectory}/value")!
     remove(exchangeFirstDirectory)!
     remove(exchangeSecondDirectory)!
     remove(executableSourcePath)!

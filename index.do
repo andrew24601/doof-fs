@@ -60,11 +60,10 @@ class BlockReadStream implements Stream<readonly byte[]> {
   let currentValue: readonly byte[] = []
 
   next(): bool {
-    chunk := native.next()
-    if chunk == none {
+    chunk := native.next() else {
       return false
     }
-    currentValue = chunk!
+    currentValue = chunk
     return true
   }
 
